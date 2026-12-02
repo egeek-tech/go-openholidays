@@ -400,10 +400,22 @@ jobs:
       # still exits 3 on it. So the pin moves to go1.27.3, not go1.27.2:
       # on go1.27.3, `govulncheck ./...` reports "No vulnerabilities found."
       # This is the standing rule above, applied as written.
+      #
+      # 2026-12-02: the bump instruction came due again. GO-2026-6859
+      # (net/http, MaxBytesReader header race), published to vuln.go.dev
+      # on 2026-11-11, is fixed in go1.27.4 (go1.26.11 on the older line),
+      # and on go1.27.3 the gate exited 3 on it. It surfaced on Dependabot
+      # PR #74, whose diff only repoints the setup-go `uses:` SHA pins, so
+      # the cause is this pin, not that bump: the failure reproduces on the
+      # unchanged master tree. The advisory concerns HTTP/1 servers and
+      # this module runs none, but the database entry lists 149 net/http
+      # symbols, client ones included, so the gate flags it regardless. So
+      # the pin moves to go1.27.4, the newest patched stable, on which
+      # `govulncheck ./...` reports "No vulnerabilities found."
       - name: Set up Go
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e  # v7.0.0
         with:
-          go-version: "1.27.3"
+          go-version: "1.27.4"
           cache: true
 
       # Inlined instead of `golang/govulncheck-action` because that
