@@ -3,7 +3,7 @@ gsd_state_version: 1.0
 milestone: v0.1.0
 milestone_name: milestone
 status: executing
-last_updated: "2026-12-02T20:43:33Z"
+last_updated: "2026-12-03T23:28:00Z"
 progress:
   total_phases: 5
   completed_phases: 4
@@ -15,7 +15,7 @@ progress:
 # Project State: go-openholidays
 
 **Initialized:** 2026-05-27
-**Last updated:** 2026-12-02 — Completed quick task 261202-t2l: bumped the govulncheck Go pin to 1.27.4 (GO-2026-6859 in net/http), unblocking the red `vulnerabilities (govulncheck)` gate on Dependabot PR #74
+**Last updated:** 2026-12-04 — Completed fast task 7: added `.github/FUNDING.yml` (`buy_me_a_coffee: egeek.tech`) so the repository shows GitHub's Sponsor button
 
 ## Project Reference
 
@@ -89,6 +89,7 @@ None.
 | 260924-cad | CI: golangci-lint pin → v2.13.2 in both lint jobs (linter-vs-`stable` toolchain skew) + govulncheck Go pin → 1.27.1 (4 stdlib advisories) | 2026-09-24 | 3501915 | [260924-cad-fix-ci-bump-golangci-lint-to-v2-13-2-and](./quick/260924-cad-fix-ci-bump-golangci-lint-to-v2-13-2-and/) |
 | 261025-vbj | Fix CI: bump golangci-lint to v2.15.0 and govulncheck Go to 1.27.3 (go1.27.2 export-data V5 skew + 9 stdlib advisories) | 2026-10-25 | 8a67031 | [261025-vbj-fix-ci-bump-golangci-lint-to-v2-15-0-and](./quick/261025-vbj-fix-ci-bump-golangci-lint-to-v2-15-0-and/) |
 | 261202-t2l | Fix CI: bump govulncheck Go pin 1.27.3 -> 1.27.4 (GO-2026-6859 in net/http), unblocking Dependabot PR #74 | 2026-12-02 | d5943ad | [261202-t2l-fix-ci-bump-govulncheck-go-pin-1-27-3-to](./quick/261202-t2l-fix-ci-bump-govulncheck-go-pin-1-27-3-to/) |
+| 7 | Add .github/FUNDING.yml with a single line: buy_me_a_coffee: egeek.tech | 2026-12-04 | 3203c9f | — |
 
 ### Research Flags
 
