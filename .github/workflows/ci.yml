@@ -240,7 +240,7 @@ jobs:
         # Both lint jobs must move together: library-lint and ohcli-lint
         # lint the same `stable` toolchain, so a pin raised in only one
         # of them leaves the other red for exactly this reason.
-        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a  # v9.3.0
+        uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6  # v10.0.0
         with:
           version: v2.15.0
           args: --timeout=5m --build-tags=integration --max-issues-per-linter=0 --max-same-issues=0 .
@@ -318,7 +318,7 @@ jobs:
         # toolchain skew wearing a lint failure's clothes. Keep this pin in
         # lockstep with library-lint's; the two jobs must move together, or
         # the un-bumped one stays red on its own.
-        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a  # v9.3.0
+        uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6  # v10.0.0
         with:
           version: v2.15.0
           args: --timeout=5m --max-issues-per-linter=0 --max-same-issues=0 ./cmd/ohcli/...
