@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/egeek-tech/go-openholidays/compare/v1.0.0...v1.0.1) (2026-12-26)
+
+
+### Dependencies
+
+* bump github.com/stretchr/testify ([#83](https://github.com/egeek-tech/go-openholidays/issues/83)) ([e4c285a](https://github.com/egeek-tech/go-openholidays/commit/e4c285a4477d7851af2ab2b7563efe139ba65f6a))
+
 ## [1.0.0](https://github.com/egeek-tech/go-openholidays/compare/v0.5.6...v1.0.0) (2026-05-31)
 
 
