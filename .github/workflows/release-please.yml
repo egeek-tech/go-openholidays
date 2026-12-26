@@ -241,6 +241,10 @@ jobs:
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5  # v7.1.0
         with:
           go-version: stable
+          # The tests on master write the same cache. Bumps of packages and
+          # actions that only the tests use merge without a review, and none
+          # of them may reach a release this way.
+          cache: false
 
       # goreleaser adopts the existing draft GH Release for this tag
       # (per .goreleaser.yaml: use_existing_draft: true + mode: replace),
