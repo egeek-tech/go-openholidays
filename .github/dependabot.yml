@@ -46,7 +46,7 @@
 # Merge policy (dependabot-automerge.yml):
 #
 #   - The minor and patch bumps of an ecosystem arrive as one grouped PR, which
-#     merges on its own after CI has passed.
+#     merges on its own 6 days after CI has passed.
 #   - A PR that updates an action of release-please.yml or of
 #     dependabot-automerge.yml waits for the owner: such an action runs next to
 #     the key of the release App or can change what gets released.

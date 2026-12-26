@@ -23,7 +23,7 @@ the checks were never even allowed to start. This bot exists to be the
 | Bumps `version.go` (via `// x-release-please-version` marker) | Single source of truth for the library `Version` const |
 | Bumps `.release-please-manifest.json` | Release Please bookkeeping |
 | Updates `CHANGELOG.md` from Conventional Commits | Generated per `release-please-config.json` `changelog-sections` |
-| Merges Dependabot's patch and minor bumps after CI (`dependabot-automerge.yml`) | A merge made with `GITHUB_TOKEN` starts no workflow, so no Release PR would follow |
+| Merges Dependabot's patch and minor bumps 6 days after CI has passed (`dependabot-automerge.yml`) | A merge made with `GITHUB_TOKEN` starts no workflow, so no Release PR would follow |
 | Cuts the annotated `vX.Y.Z` tag + drafts the GitHub Release on merge | Goreleaser + attest-build-provenance then attach signed binaries via the consolidated `release-please.yml` workflow |
 
 ## What it does NOT do
