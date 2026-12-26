@@ -2,12 +2,13 @@
 #
 # Two ecosystems are enabled:
 #
-#  - github-actions: keeps the workflow action pins fresh. The repo runs
-#    three workflows under .github/workflows/ — ci.yml, integration.yml,
+#  - github-actions: keeps the workflow action pins fresh. Three workflows
+#    under .github/workflows/ use actions — ci.yml, integration.yml,
 #    release-please.yml — and Dependabot scans every action `uses:` line
-#    in each. Actions are pinned to a 40-char commit SHA (egeek-tech org
-#    policy); Dependabot reads the trailing `# vN.M.P` comment as the
-#    version hint when proposing bumps.
+#    in each (dependabot-automerge.yml uses none, on purpose). Actions are
+#    pinned to a 40-char commit SHA (egeek-tech org policy); Dependabot
+#    reads the trailing `# vN.M.P` comment as the version hint when
+#    proposing bumps.
 #
 #  - gomod: tracks the `go` directive in go.mod (so Dependabot can propose
 #    Go-toolchain floor bumps as new releases land) and the test-only modules
@@ -43,6 +44,15 @@
 # .github/workflows/ci.yml. When the go.mod floor moves, the CI matrix entries
 # must be revisited by hand.
 #
+# Merge policy (dependabot-automerge.yml):
+#
+#   - The minor and patch bumps of an ecosystem arrive as one grouped PR, which
+#     merges on its own once the required checks pass.
+#   - A major bump gets its own PR and waits for the owner. So does a security
+#     update, which never joins these groups.
+#   - `cooldown`: only releases at least 14 days old are proposed, so a malicious
+#     one has time to be found and pulled. Security updates skip that wait.
+#
 # Weekly cadence keeps both surfaces fresh. open-pull-requests-limit: 5
 # throttles noise; if multiple updates land in the same week, the rest queue
 # behind these five and roll forward as PRs are merged.
@@ -53,6 +63,15 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    cooldown:
+      default-days: 14
+    groups:
+      actions:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
     # `chore(deps): …` → HIDDEN changelog section → action bumps never release.
     commit-message:
       prefix: chore
@@ -63,6 +82,15 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    cooldown:
+      default-days: 14
+    groups:
+      go-modules:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
     # `deps: …` → VISIBLE changelog section → gomod bumps cut a patch release
     # once merged. No `include: scope` — avoids a redundant `deps(deps):`.
     commit-message:

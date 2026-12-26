@@ -3,7 +3,7 @@ gsd_state_version: 1.0
 milestone: v0.1.0
 milestone_name: milestone
 status: executing
-last_updated: "2026-12-26T20:09:11Z"
+last_updated: "2026-12-26T20:57:16Z"
 progress:
   total_phases: 5
   completed_phases: 4
@@ -15,7 +15,7 @@ progress:
 # Project State: go-openholidays
 
 **Initialized:** 2026-05-27
-**Last updated:** 2026-12-26 — Completed fast task 8: bumped the govulncheck Go pin to 1.27.5 (4 stdlib advisories of 2026-12-08), unblocking the `vulnerabilities (govulncheck)` gate that was red on Dependabot PR #77
+**Last updated:** 2026-12-26 — Completed fast task 9: Dependabot's patch and minor bumps merge on their own after the required checks (`dependabot-automerge.yml`), grouped per ecosystem and at least 14 days old
 
 ## Project Reference
 
@@ -91,6 +91,7 @@ None.
 | 261202-t2l | Fix CI: bump govulncheck Go pin 1.27.3 -> 1.27.4 (GO-2026-6859 in net/http), unblocking Dependabot PR #74 | 2026-12-02 | d5943ad | [261202-t2l-fix-ci-bump-govulncheck-go-pin-1-27-3-to](./quick/261202-t2l-fix-ci-bump-govulncheck-go-pin-1-27-3-to/) |
 | 7 | Add .github/FUNDING.yml with a single line: buy_me_a_coffee: egeek.tech | 2026-12-04 | 3203c9f | — |
 | 8 | Fix CI: bump govulncheck Go pin 1.27.4 -> 1.27.5 (4 stdlib advisories of 2026-12-08), unblocking Dependabot PRs #78-#80 | 2026-12-26 | ffac06f | — |
+| 9 | CI: merge Dependabot patch and minor bumps automatically after the required checks, grouped per ecosystem, with a 14-day cooldown | 2026-12-26 | 023716a | — |
 
 ### Research Flags
 

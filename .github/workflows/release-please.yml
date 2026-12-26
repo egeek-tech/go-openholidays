@@ -86,7 +86,8 @@
 #
 # Security notes:
 #   * Trigger is push to master only — code that ran this workflow has
-#     already passed PR review.
+#     already passed PR review, or is a patch or minor bump that
+#     dependabot-automerge.yml merged after the required checks.
 #   * No untrusted event-payload values reach a `run:` step.
 #   * The App private key never leaves the runner — actions/create-
 #     github-app-token exchanges it for a short-lived (1 hour) repo-
