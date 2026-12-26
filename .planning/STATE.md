@@ -3,7 +3,7 @@ gsd_state_version: 1.0
 milestone: v0.1.0
 milestone_name: milestone
 status: executing
-last_updated: "2026-12-03T23:28:00Z"
+last_updated: "2026-12-26T20:09:11Z"
 progress:
   total_phases: 5
   completed_phases: 4
@@ -15,7 +15,7 @@ progress:
 # Project State: go-openholidays
 
 **Initialized:** 2026-05-27
-**Last updated:** 2026-12-04 — Completed fast task 7: added `.github/FUNDING.yml` (`buy_me_a_coffee: egeek.tech`) so the repository shows GitHub's Sponsor button
+**Last updated:** 2026-12-26 — Completed fast task 8: bumped the govulncheck Go pin to 1.27.5 (4 stdlib advisories of 2026-12-08), unblocking the `vulnerabilities (govulncheck)` gate that was red on Dependabot PR #77
 
 ## Project Reference
 
@@ -90,6 +90,7 @@ None.
 | 261025-vbj | Fix CI: bump golangci-lint to v2.15.0 and govulncheck Go to 1.27.3 (go1.27.2 export-data V5 skew + 9 stdlib advisories) | 2026-10-25 | 8a67031 | [261025-vbj-fix-ci-bump-golangci-lint-to-v2-15-0-and](./quick/261025-vbj-fix-ci-bump-golangci-lint-to-v2-15-0-and/) |
 | 261202-t2l | Fix CI: bump govulncheck Go pin 1.27.3 -> 1.27.4 (GO-2026-6859 in net/http), unblocking Dependabot PR #74 | 2026-12-02 | d5943ad | [261202-t2l-fix-ci-bump-govulncheck-go-pin-1-27-3-to](./quick/261202-t2l-fix-ci-bump-govulncheck-go-pin-1-27-3-to/) |
 | 7 | Add .github/FUNDING.yml with a single line: buy_me_a_coffee: egeek.tech | 2026-12-04 | 3203c9f | — |
+| 8 | Fix CI: bump govulncheck Go pin 1.27.4 -> 1.27.5 (4 stdlib advisories of 2026-12-08), unblocking Dependabot PRs #78-#80 | 2026-12-26 | ffac06f | — |
 
 ### Research Flags
 
