@@ -412,10 +412,17 @@ jobs:
       # symbols, client ones included, so the gate flags it regardless. So
       # the pin moves to go1.27.4, the newest patched stable, on which
       # `govulncheck ./...` reports "No vulnerabilities found."
+      #
+      # 2026-12-26: the bump instruction came due again. On go1.27.4 the
+      # gate exits 3 on four stdlib advisories: GO-2026-7052
+      # (net/http/internal/http2), GO-2026-7051 and GO-2026-7049
+      # (net/http) and GO-2026-7038 (encoding/json). All four are fixed in
+      # go1.27.5, the newest patched stable, on which `govulncheck ./...`
+      # reports "No vulnerabilities found." So the pin moves to go1.27.5.
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5  # v7.1.0
         with:
-          go-version: "1.27.4"
+          go-version: "1.27.5"
           cache: true
 
       # Inlined instead of `golang/govulncheck-action` because that
