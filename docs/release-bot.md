@@ -23,12 +23,14 @@ the checks were never even allowed to start. This bot exists to be the
 | Bumps `version.go` (via `// x-release-please-version` marker) | Single source of truth for the library `Version` const |
 | Bumps `.release-please-manifest.json` | Release Please bookkeeping |
 | Updates `CHANGELOG.md` from Conventional Commits | Generated per `release-please-config.json` `changelog-sections` |
+| Merges Dependabot's patch and minor bumps 6 days after CI has passed (`dependabot-automerge.yml`) | A merge made with `GITHUB_TOKEN` starts no workflow, so no Release PR would follow |
 | Cuts the annotated `vX.Y.Z` tag + drafts the GitHub Release on merge | Goreleaser + attest-build-provenance then attach signed binaries via the consolidated `release-please.yml` workflow |
 
 ## What it does NOT do
 
 - Does not push to `master` directly. All changes flow through a PR that
-  the human owner reviews and merges.
+  the human owner reviews and merges. The only exceptions are the Dependabot
+  bumps listed above.
 - Does not bypass branch protection — it acts within it.
 - Does not edit production source code outside the bump markers.
 - Does not have access to any repo outside its explicit installation list.
@@ -68,8 +70,8 @@ inside the workflow.
 | Permission | Why |
 |--------|-----|
 | **Contents** — Read and write | Push branch updates, tag the release, edit `version.go` / `CHANGELOG.md` |
-| **Pull requests** — Read and write | Open / update / label the Release PR |
-| **Workflows** — Read and write | Required so the App can author a PR that touches `.github/workflows/*` files (Release Please occasionally needs to bump action versions there) |
+| **Pull requests** — Read and write | Open / update / label the Release PR, merge Dependabot bumps |
+| **Workflows** — Read and write | Required so the App can author a PR that touches `.github/workflows/*` files (Release Please occasionally needs to bump action versions there), and merge a Dependabot bump of an action |
 
 No other permissions are granted. The App does not have access to
 `Issues`, `Secrets`, `Members`, `Discussions`, or anything organization-wide.

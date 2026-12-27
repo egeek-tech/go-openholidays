@@ -2,13 +2,12 @@
 #
 # Two ecosystems are enabled:
 #
-#  - github-actions: keeps the workflow action pins fresh. Three workflows
+#  - github-actions: keeps the workflow action pins fresh. Four workflows
 #    under .github/workflows/ use actions — ci.yml, integration.yml,
-#    release-please.yml — and Dependabot scans every action `uses:` line
-#    in each (dependabot-automerge.yml uses none, on purpose). Actions are
-#    pinned to a 40-char commit SHA (egeek-tech org policy); Dependabot
-#    reads the trailing `# vN.M.P` comment as the version hint when
-#    proposing bumps.
+#    release-please.yml, dependabot-automerge.yml — and Dependabot scans
+#    every action `uses:` line in each. Actions are pinned to a 40-char
+#    commit SHA (egeek-tech org policy); Dependabot reads the trailing
+#    `# vN.M.P` comment as the version hint when proposing bumps.
 #
 #  - gomod: tracks the `go` directive in go.mod (so Dependabot can propose
 #    Go-toolchain floor bumps as new releases land) and the test-only modules
@@ -47,7 +46,10 @@
 # Merge policy (dependabot-automerge.yml):
 #
 #   - The minor and patch bumps of an ecosystem arrive as one grouped PR, which
-#     merges on its own once the required checks pass.
+#     merges on its own 6 days after CI has passed.
+#   - A PR that updates an action of release-please.yml or of
+#     dependabot-automerge.yml waits for the owner: such an action runs next to
+#     the key of the release App or can change what gets released.
 #   - A major bump gets its own PR and waits for the owner. So does a security
 #     update, which never joins these groups.
 #   - `cooldown`: only releases at least 14 days old are proposed, so a malicious

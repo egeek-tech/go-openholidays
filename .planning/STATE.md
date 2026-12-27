@@ -3,7 +3,7 @@ gsd_state_version: 1.0
 milestone: v0.1.0
 milestone_name: milestone
 status: executing
-last_updated: "2026-12-26T20:57:16Z"
+last_updated: "2026-12-26T23:39:26Z"
 progress:
   total_phases: 5
   completed_phases: 4
@@ -15,7 +15,7 @@ progress:
 # Project State: go-openholidays
 
 **Initialized:** 2026-05-27
-**Last updated:** 2026-12-26 — Completed fast task 9: Dependabot's patch and minor bumps merge on their own after the required checks (`dependabot-automerge.yml`), grouped per ecosystem and at least 14 days old
+**Last updated:** 2026-12-27 — Completed fast task 11: Dependabot merges also wait 6 days that GitHub measures (environment `dependabot-merge`), and releases build with goreleaser 2.20.7 instead of the newest one
 
 ## Project Reference
 
@@ -92,6 +92,8 @@ None.
 | 7 | Add .github/FUNDING.yml with a single line: buy_me_a_coffee: egeek.tech | 2026-12-04 | 3203c9f | — |
 | 8 | Fix CI: bump govulncheck Go pin 1.27.4 -> 1.27.5 (4 stdlib advisories of 2026-12-08), unblocking Dependabot PRs #78-#80 | 2026-12-26 | ffac06f | — |
 | 9 | CI: merge Dependabot patch and minor bumps automatically after the required checks, grouped per ecosystem, with a 14-day cooldown | 2026-12-26 | 023716a | — |
+| 10 | CI: Dependabot bumps merge as the release App after CI, bumps of release actions wait for the owner, releases build without the test cache | 2026-12-27 | 7107cfa | — |
+| 11 | CI: Dependabot merges also wait 6 days that GitHub measures, releases build with goreleaser 2.20.7 instead of the newest one | 2026-12-27 | f166c8d | — |
 
 ### Research Flags
 
